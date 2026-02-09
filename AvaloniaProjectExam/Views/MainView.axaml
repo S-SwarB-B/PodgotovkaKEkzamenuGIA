@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="AvaloniaProjectExam.Views.MainView"
+             
+             xmlns:vm="using:AvaloniaProjectExam.ViewModels"
+             x:DataType="vm:MainViewModel"
+             >
+
+            <Grid RowDefinitions="60, *">
+
+                <StackPanel Grid.Row="0" Orientation="Horizontal"
+                            Background="#D2DFFF">
+
+                    <TextBox Width="300" Height="40" 
+                             Watermark="Поиск по названию"
+                             Margin="15,0,15,0"
+                             Text="{Binding SearchBar}"/>
+
+                    <ComboBox Width="150"
+                              VerticalAlignment="Center"
+                              ItemsSource="{Binding ProductCategories}"
+                              SelectedIndex="{Binding ProductCategoriesSearch}"/>
+                    
+                    <ComboBox Width="150"
+                              VerticalAlignment="Center"
+                              Margin="15,0,15,0"
+                              SelectedIndex="{Binding OrderSearch}">
+
+                        <ComboBoxItem Content="Без сортировки"/>
+                        <ComboBoxItem Content="По убыванию"/>
+                        <ComboBoxItem Content="По возрастанию"/>
+                    </ComboBox>
+
+                    <TextBlock Text="{Binding CountProduct}"/>
+                </StackPanel>
+
+                <ListBox Grid.Row="1"
+                         ItemsSource="{Binding Products}">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding ProductType.TypeName}"/>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+</UserControl>
