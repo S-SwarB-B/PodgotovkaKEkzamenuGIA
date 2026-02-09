@@ -1,5 +1,6 @@
 ﻿using AvaloniaProjectExam.Models;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -28,6 +29,14 @@ namespace AvaloniaProjectExam.ViewModels
             ProductCategories = karpovContext.ProductCategories.Select(x => x.CategoryName).ToList();
             ProductCategories.Insert(0, "Без сортировки");
         }
+
+        [RelayCommand]
+        private void ProductCardOpen(Product product)
+        {
+            MainWindowViewModel.Instance.CurrentProduct = product;
+            MainWindowViewModel.Instance.PageSwitcher = new ProductCardViewModel();
+        }
+
 
         [ObservableProperty]
         private string _searchBar = "";

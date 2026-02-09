@@ -41,9 +41,13 @@
                          ItemsSource="{Binding Products}">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <TextBlock Text="{Binding ProductType.TypeName}"/>
+                            <StackPanel>
+                                <TextBlock Text="{Binding ProductType.TypeName}"/>
+                                <Button Content="Редактировать" Command="{Binding $parent[UserControl]((vm:MainViewModel)DataContext).ProductCardOpenCommand}"/>
+                            </StackPanel>          
                         </DataTemplate>
                     </ListBox.ItemTemplate>
+                     
                 </ListBox>
             </Grid>
 </UserControl>

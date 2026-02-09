@@ -39,3 +39,6 @@ build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
 
 [D:/Programming/Avalonia/AvaloniaProjectExam/AvaloniaProjectExam/Views/MainWindow.axaml]
 build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
+
+[D:/Programming/Avalonia/AvaloniaProjectExam/AvaloniaProjectExam/Views/ProductCardView.axaml]
+build_metadata.AdditionalFiles.SourceItemGroup = AvaloniaXaml
